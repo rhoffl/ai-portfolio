@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore Ron Hoffler's AI engineering projects, review the source, and see how to evaluate each system.">
+  <title>Ron Hoffler | AI Engineering Portfolio</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #132d38;
+      --muted: #405962;
+      --accent: #005d58;
+      --line: #d0dedc;
+      --wash: #eef7f5;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: #f8fbfa;
+      color: var(--ink);
+      font: 1rem/1.6 system-ui, sans-serif;
+    }
+    .wrap { width: min(72rem, calc(100% - 2.5rem)); margin-inline: auto; }
+    header { background: #0d2f39; color: #fff; padding-block: clamp(2.5rem, 7vw, 5.25rem); }
+    header p { max-width: 43rem; margin: 1rem 0 0; color: #d0e8e6; }
+    header .name { margin: 0 0 .65rem; font-weight: 650; }
+    h1, h2, h3, h4 { line-height: 1.2; }
+    h1 { font-size: clamp(2.2rem, 6vw, 4.25rem); letter-spacing: -.05em; margin: 0; }
+    main { padding-block: 2.5rem 4rem; }
+    h2 { margin: 0; font-size: 1.65rem; }
+    .guide { max-width: 48rem; color: var(--muted); margin: .65rem 0 1.5rem; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 23rem), 1fr)); gap: 1rem; align-items: start; }
+    .project { background: #fff; border: 1px solid var(--line); border-radius: 1rem; padding: clamp(1.1rem, 3vw, 1.6rem); }
+    h3 { font-size: 1.3rem; margin: 0; }
+    .project p, .project li { color: var(--muted); }
+    .actions { display: flex; flex-wrap: wrap; gap: .4rem .9rem; }
+    a { color: var(--accent); text-underline-offset: .2em; }
+    .actions a { display: inline-flex; align-items: center; min-height: 2.75rem; font-weight: 650; }
+    :focus-visible { outline: 3px solid #ae4b11; outline-offset: 3px; }
+    .resource { display: none; margin-top: .65rem; padding: 1rem; border-radius: .65rem; background: var(--wash); }
+    .resource:target { display: block; scroll-margin-top: 1rem; }
+    .resource h4 { margin: 0 0 .45rem; }
+    .resource p, .resource ol { margin: 0; }
+    .resource ol { padding-inline-start: 1.35rem; }
+    .resource li + li { margin-top: .3rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <p class="name">Ron Hoffler</p>
+      <h1>AI Engineering Portfolio</h1>
+      <p>Six projects covering retrieval, data quality, tool-using agents, machine learning, UAV monitoring, and model inference.</p>
+    </div>
+  </header>
+  <main class="wrap">
+    <section aria-labelledby="projects-title">
+      <h2 id="projects-title">Projects</h2>
+      <p class="guide">Demo links open written walkthroughs. Evaluation links open scenarios you can use to review each project.</p>
+      <div class="grid">
+        <article class="project" aria-labelledby="enterprise-rag-title">
+          <h3 id="enterprise-rag-title">Enterprise RAG Evaluation Platform</h3>
+          <p>Compare keyword, vector, and hybrid retrieval. Inspect source citations and evaluate when the system declines to answer.</p>
+          <nav class="actions" aria-label="Enterprise RAG Evaluation Platform resources">
+            <a href="#enterprise-rag-demo">Watch demo</a>
+            <a href="https://github.com/rhoffl/01_EnterpriseRAG_EvaluationPlatform">View source</a>
+            <a href="#enterprise-rag-evaluation">Run evaluation</a>
+          </nav>
+          <div class="resources">
+            <section class="resource" id="enterprise-rag-demo" tabindex="-1">
+              <h4>Written walkthrough</h4>
+              <ol>
+                <li>Ask a question that the sample documents answer.</li>
+                <li>Open the cited passage and check whether it supports the answer.</li>
+                <li>Ask a question outside the sample corpus and observe how the system responds.</li>
+              </ol>
+            </section>
+            <section class="resource" id="enterprise-rag-evaluation" tabindex="-1">
+              <h4>Evaluation scenario</h4>
+              <p>Use a labeled set of answerable and unanswerable questions. Compare Recall@5 across retrieval modes, then record citation correctness and abstention on unsupported questions.</p>
+            </section>
+          </div>
+        </article>
+        <article class="project" aria-labelledby="data-quality-title">
+          <h3 id="data-quality-title">AI-Assisted Data Quality and Lineage System</h3>
+          <p>Profile incoming datasets, trace failures to their source, and route proposed corrections through human review.</p>
+          <nav class="actions" aria-label="AI-Assisted Data Quality and Lineage System resources">
+            <a href="#data-quality-demo">Watch demo</a>
+            <a href="https://github.com/rhoffl/02_AI_AssistedDataQualityAndLineageSystem">View source</a>
+            <a href="#data-quality-evaluation">Run evaluation</a>
+          </nav>
+          <div class="resources">
+            <section class="resource" id="data-quality-demo" tabindex="-1">
+              <h4>Written walkthrough</h4>
+              <ol>
+                <li>Profile a sample CSV with missing values and duplicate rows.</li>
+                <li>Inspect the flagged field and its upstream lineage.</li>
+                <li>Review a proposed correction and trace the decision in the audit history.</li>
+              </ol>
+            </section>
+            <section class="resource" id="data-quality-evaluation" tabindex="-1">
+              <h4>Evaluation scenario</h4>
+              <p>Seed a CSV with known missing values and duplicates. Compare the findings against the seeded issues, then check that a high-risk correction requires approval and that the decision appears in the audit log.</p>
+            </section>
+          </div>
+        </article>
+        <article class="project" aria-labelledby="operations-title">
+          <h3 id="operations-title">Reliable Tool-Using Operations Agent</h3>
+          <p>Investigate operational alerts using logs, metrics, and runbooks, with human approval for state-changing actions.</p>
+          <nav class="actions" aria-label="Reliable Tool-Using Operations Agent resources">
+            <a href="#operations-demo">Watch demo</a>
+            <a href="#operations-source">View source</a>
+            <a href="#operations-evaluation">Run evaluation</a>
+          </nav>
+          <div class="resources">
+            <section class="resource" id="operations-demo" tabindex="-1">
+              <h4>Written walkthrough</h4>
+              <ol>
+                <li>Open a sample incident and follow the evidence from the alert to the runbook.</li>
+                <li>Review the proposed remediation and its approval step.</li>
+                <li>Inspect the recovery checks and incident report.</li>
+              </ol>
+            </section>
+            <section class="resource" id="operations-source" tabindex="-1">
+              <h4>Source availability</h4>
+              <p>A project repository URL has yet to be added.</p>
+            </section>
+            <section class="resource" id="operations-evaluation" tabindex="-1">
+              <h4>Evaluation scenario</h4>
+              <p>Replay a sample incident. Verify that the agent gathers evidence, pauses for approval, and records the outcome. Repeat with an unavailable read-only tool and inspect the failure handling.</p>
+            </section>
+          </div>
+        </article>
+        <article class="project" aria-labelledby="ml-decision-title">
+          <h3 id="ml-decision-title">Production ML Decision Service</h3>
+          <p>Serve versioned model predictions and evaluate calibration, decision thresholds, and drift.</p>
+          <nav class="actions" aria-label="Production ML Decision Service resources">
+            <a href="#ml-decision-demo">Watch demo</a>
+            <a href="#ml-decision-source">View source</a>
+            <a href="#ml-decision-evaluation">Run evaluation</a>
+          </nav>
+          <div class="resources">
+            <section class="resource" id="ml-decision-demo" tabindex="-1">
+              <h4>Written walkthrough</h4>
+              <ol>
+                <li>Submit a sample record for prediction.</li>
+                <li>Inspect the model version, score, and resulting decision.</li>
+                <li>Compare the decision for the same score under a different threshold.</li>
+              </ol>
+            </section>
+            <section class="resource" id="ml-decision-source" tabindex="-1">
+              <h4>Source availability</h4>
+              <p>A project repository URL has yet to be added.</p>
+            </section>
+            <section class="resource" id="ml-decision-evaluation" tabindex="-1">
+              <h4>Evaluation scenario</h4>
+              <p>Use a held-out labeled dataset. Compare precision, recall, and calibration across candidate thresholds. Record the model and dataset versions.</p>
+            </section>
+          </div>
+        </article>
+        <article class="project" aria-labelledby="uav-copilot-title">
+          <h3 id="uav-copilot-title">Multimodal UAV Cybersecurity Copilot</h3>
+          <p>Correlate telemetry, network alerts, mission logs, and imagery to support defensive incident investigation.</p>
+          <nav class="actions" aria-label="Multimodal UAV Cybersecurity Copilot resources">
+            <a href="#uav-copilot-demo">Watch demo</a>
+            <a href="#uav-copilot-source">View source</a>
+            <a href="#uav-copilot-evaluation">Run evaluation</a>
+          </nav>
+          <div class="resources">
+            <section class="resource" id="uav-copilot-demo" tabindex="-1">
+              <h4>Written walkthrough</h4>
+              <ol>
+                <li>Open an investigation based on synthetic telemetry.</li>
+                <li>Compare the alert timeline with its cited events and mission context.</li>
+                <li>Inspect the evidence behind the recommended response.</li>
+              </ol>
+            </section>
+            <section class="resource" id="uav-copilot-source" tabindex="-1">
+              <h4>Source availability</h4>
+              <p>A project repository URL has yet to be added.</p>
+            </section>
+            <section class="resource" id="uav-copilot-evaluation" tabindex="-1">
+              <h4>Evaluation scenario</h4>
+              <p>Review labeled synthetic event traces. Measure alert precision and recall, time to detect, and whether cited evidence supports the alert explanation.</p>
+            </section>
+          </div>
+        </article>
+        <article class="project" aria-labelledby="inference-title">
+          <h3 id="inference-title">Inference Performance Lab</h3>
+          <p>Benchmark hosted and local inference across model configurations, batch sizes, and context lengths.</p>
+          <nav class="actions" aria-label="Inference Performance Lab resources">
+            <a href="#inference-demo">Watch demo</a>
+            <a href="#inference-source">View source</a>
+            <a href="#inference-evaluation">Run evaluation</a>
+          </nav>
+          <div class="resources">
+            <section class="resource" id="inference-demo" tabindex="-1">
+              <h4>Written walkthrough</h4>
+              <ol>
+                <li>Choose a fixed prompt set and compare two inference configurations.</li>
+                <li>Inspect latency, throughput, and memory alongside output quality.</li>
+                <li>Review the model and hardware settings recorded for the benchmark.</li>
+              </ol>
+            </section>
+            <section class="resource" id="inference-source" tabindex="-1">
+              <h4>Source availability</h4>
+              <p>A project repository URL has yet to be added.</p>
+            </section>
+            <section class="resource" id="inference-evaluation" tabindex="-1">
+              <h4>Evaluation scenario</h4>
+              <p>Hold prompts, output limits, and concurrency constant. Change one setting, then compare p50 and p95 latency, tokens per second, memory, and output quality.</p>
+            </section>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

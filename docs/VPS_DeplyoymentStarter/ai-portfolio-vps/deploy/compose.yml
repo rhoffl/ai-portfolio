@@ -1,0 +1,82 @@
+name: ai-portfolio
+services:
+  caddy:
+    image: caddy:2.10
+    restart: unless-stopped
+    ports: ["80:80", "443:443", "443:443/udp"]
+    environment:
+      PORTFOLIO_DOMAIN: ${PORTFOLIO_DOMAIN:?set domain}
+      API_DOMAIN: ${API_DOMAIN:?set api domain}
+    volumes:
+      - ./caddy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - ./site:/srv/site:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    networks: [public, internal]
+    security_opt: [no-new-privileges:true]
+  postgres:
+    image: pgvector/pgvector:pg16
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: portfolio_admin
+      POSTGRES_PASSWORD_FILE: /run/secrets/postgres_password
+      POSTGRES_DB: portfolio
+    secrets: [postgres_password]
+    volumes: [pgdata:/var/lib/postgresql/data]
+    networks: [internal]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U portfolio_admin -d portfolio"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+  redis:
+    image: redis:7.4-alpine
+    command: ["redis-server", "--appendonly", "yes", "--requirepass", "${REDIS_PASSWORD:?set redis password}"]
+    restart: unless-stopped
+    volumes: [redisdata:/data]
+    networks: [internal]
+  # Placeholder API: replace with real application services after repository inspection.
+  # No application image is deployed by this base stack.
+  prometheus:
+    image: prom/prometheus:v3.2.1
+    restart: unless-stopped
+    command: ["--config.file=/etc/prometheus/prometheus.yml", "--storage.tsdb.retention.time=7d"]
+    volumes:
+      - ./monitoring/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - prometheusdata:/prometheus
+    networks: [internal]
+  node-exporter:
+    image: prom/node-exporter:v1.9.0
+    restart: unless-stopped
+    command: ["--path.rootfs=/host"]
+    pid: host
+    volumes: ["/:/host:ro,rslave"]
+    networks: [internal]
+  grafana:
+    image: grafana/grafana:11.5.2
+    restart: unless-stopped
+    environment:
+      GF_SERVER_ROOT_URL: "https://${PORTFOLIO_DOMAIN}/grafana/"
+      GF_SERVER_SERVE_FROM_SUB_PATH: "true"
+      GF_SECURITY_ADMIN_USER: admin
+      GF_SECURITY_ADMIN_PASSWORD__FILE: /run/secrets/grafana_password
+      GF_USERS_ALLOW_SIGN_UP: "false"
+    secrets: [grafana_password]
+    volumes: [grafanadata:/var/lib/grafana]
+    networks: [internal]
+secrets:
+  postgres_password:
+    file: ./secrets/postgres_password
+  grafana_password:
+    file: ./secrets/grafana_password
+networks:
+  public: {}
+  internal:
+    internal: true
+volumes:
+  pgdata: {}
+  redisdata: {}
+  caddy_data: {}
+  caddy_config: {}
+  prometheusdata: {}
+  grafanadata: {}

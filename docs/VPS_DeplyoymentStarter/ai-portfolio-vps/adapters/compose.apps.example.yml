@@ -1,0 +1,11 @@
+# Example only: inspect each real repo before enabling.
+# Docker Compose merges by service name: docker compose -f compose.yml -f compose.apps.yml up -d
+services:
+  rag-api:
+    image: ghcr.io/OWNER/01_enterpriserag_evaluationplatform@sha256:REPLACE_DIGEST
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: ${RAG_DATABASE_URL:?set per-app database credentials}
+    networks: [internal]
+    # Do not expose host ports. Configure authenticated Caddy route separately.
+    # healthcheck must match the real API after code inspection.

@@ -1,0 +1,18 @@
+{$PORTFOLIO_DOMAIN} {
+ encode zstd gzip
+ header {
+  Strict-Transport-Security "max-age=31536000; includeSubDomains"
+  X-Content-Type-Options "nosniff"
+  Referrer-Policy "strict-origin-when-cross-origin"
+ }
+ handle /healthz { respond "ok" 200 }
+ # Grafana must not be exposed publicly without access control.
+ # Access via SSH tunnel after binding a local-only port in a private override.
+ handle /grafana/* { respond "not found" 404 }
+ root * /srv/site
+ file_server
+}
+{$API_DOMAIN} {
+ # Deny by default until application routes and authentication are configured.
+ respond "API not yet deployed" 503
+}

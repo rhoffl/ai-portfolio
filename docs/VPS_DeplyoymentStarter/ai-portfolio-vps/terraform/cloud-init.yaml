@@ -1,0 +1,21 @@
+#cloud-config
+package_update: true
+packages: [ca-certificates, curl, gnupg, git, ufw, fail2ban, unattended-upgrades]
+users:
+  - name: deploy
+    groups: [sudo]
+    shell: /bin/bash
+    sudo: ["ALL=(ALL) NOPASSWD:ALL"]
+    ssh_authorized_keys: []
+write_files:
+  - path: /etc/ssh/sshd_config.d/90-hardening.conf
+    content: |
+      PasswordAuthentication no
+      KbdInteractiveAuthentication no
+      PermitRootLogin prohibit-password
+      X11Forwarding no
+runcmd:
+  - [bash, -lc, "mkdir -p /home/deploy/.ssh && cp /root/.ssh/authorized_keys /home/deploy/.ssh/authorized_keys && chown -R deploy:deploy /home/deploy/.ssh && chmod 700 /home/deploy/.ssh && chmod 600 /home/deploy/.ssh/authorized_keys"]
+  - [bash, -lc, "curl -fsSL https://get.docker.com -o /root/get-docker.sh && sh /root/get-docker.sh"]
+  - [bash, -lc, "systemctl enable --now docker fail2ban"]
+  - [bash, -lc, "mkdir -p /opt/ai-portfolio && chown deploy:deploy /opt/ai-portfolio"]

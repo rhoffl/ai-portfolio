@@ -1,0 +1,54 @@
+[
+  {
+    "rule_id": "DQ-R01",
+    "column": "customer_id",
+    "type": "unique",
+    "severity": "high",
+    "parameters": {}
+  },
+  {
+    "rule_id": "DQ-R02",
+    "column": "email",
+    "type": "not_null",
+    "severity": "high",
+    "parameters": {}
+  },
+  {
+    "rule_id": "DQ-R03",
+    "column": "email",
+    "type": "regex",
+    "severity": "medium",
+    "parameters": {
+      "pattern": "^[^@]+@[^@]+\\.[^@]+$"
+    }
+  },
+  {
+    "rule_id": "DQ-R04",
+    "column": "order_total",
+    "type": "min",
+    "severity": "high",
+    "parameters": {
+      "value": 0
+    }
+  },
+  {
+    "rule_id": "DQ-R05",
+    "column": "status",
+    "type": "allowed",
+    "severity": "medium",
+    "parameters": {
+      "values": [
+        "completed",
+        "pending",
+        "cancelled"
+      ]
+    }
+  },
+  {
+    "rule_id": "DQ-R06",
+    "column": "region",
+    "type": "not_null",
+    "severity": "medium",
+    "parameters": {}
+  }
+]

@@ -1,0 +1,6 @@
+gate,operator,threshold,critical
+quality_score,>=,0.85,True
+p95_latency_ms,<=,2000,True
+failure_rate,<=,0.01,True
+cost_per_success_usd,<=,0.03,False
+privacy_requirement,=,satisfied,True

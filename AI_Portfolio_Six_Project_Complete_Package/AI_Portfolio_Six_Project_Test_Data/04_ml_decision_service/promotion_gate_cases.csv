@@ -1,0 +1,6 @@
+case_id,prauc_delta,brier_delta,p95_latency_ms,segment_gate,approved_by,expected
+ML-G01,0.02,-0.01,85,True,model-risk@example.test,eligible
+ML-G02,-0.05,0.03,90,True,model-risk@example.test,reject_quality
+ML-G03,0.03,-0.01,450,True,model-risk@example.test,reject_latency
+ML-G04,0.04,-0.02,95,False,model-risk@example.test,reject_segment
+ML-G05,0.04,-0.02,95,True,,reject_missing_approval

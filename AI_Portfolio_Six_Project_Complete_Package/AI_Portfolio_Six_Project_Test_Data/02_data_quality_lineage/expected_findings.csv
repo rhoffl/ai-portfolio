@@ -1,0 +1,7 @@
+finding_id,dataset,detector,column,minimum_count,severity
+DQ-F01,customer_orders_defects.csv,missing_values,email,1,high
+DQ-F02,customer_orders_defects.csv,duplicates,all,1,high
+DQ-F03,customer_orders_defects.csv,rule,order_total,1,high
+DQ-F04,customer_orders_defects.csv,rule,status,1,medium
+DQ-F05,customer_orders_defects.csv,anomaly,order_total,1,medium
+DQ-F06,customer_orders_drift.csv,distribution_drift,order_total,1,medium

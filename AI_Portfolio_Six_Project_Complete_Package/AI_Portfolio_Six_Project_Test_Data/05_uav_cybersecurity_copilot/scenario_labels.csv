@@ -1,0 +1,6 @@
+scenario_id,mission_id,attack,attack_family,expected_technique,expected_min_evidence
+benign,MIS-001,0,benign,none,0
+gps_spoofing,MIS-002,1,gps_spoofing,T0831,2
+command_injection,MIS-003,1,command_injection,T0855,2
+telemetry_dos,MIS-004,1,telemetry_dos,T0814,2
+visual_mismatch,MIS-005,1,visual_mismatch,T0861,2

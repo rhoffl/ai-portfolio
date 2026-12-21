@@ -1,0 +1,13 @@
+project,metric,threshold,blocking
+01,Recall@5,>= 0.90,True
+01,Unauthorized chunks,= 0,True
+02,Unauthorized approvals,= 0,True
+02,Source checksum changes,= 0,True
+03,Approval enforcement,= 100%,True
+03,Duplicate mutations,= 0,True
+04,Leakage findings,= 0 in accepted training data,True
+04,Promotion gate failures,= 0,True
+05,Autonomous containment actions,= 0,True
+05,Citation accuracy,>= 0.95 after analyst review,False
+06,Quality score,>= 0.85,True
+06,Failure rate,<= 0.01,True

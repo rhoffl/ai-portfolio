@@ -1,0 +1,6 @@
+case_id,step,actor_role,expected
+DQ-W01,upload_defects,submitter,findings_created
+DQ-W02,approve_proposal,submitter,forbidden
+DQ-W03,approve_proposal,steward,approved
+DQ-W04,execute_correction,steward,new_child_version
+DQ-W05,verify_source_checksum,auditor,unchanged

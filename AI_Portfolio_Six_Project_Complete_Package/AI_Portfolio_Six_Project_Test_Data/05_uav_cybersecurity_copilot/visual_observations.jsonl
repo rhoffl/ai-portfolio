@@ -1,0 +1,5 @@
+{"event_id": "VIS-001", "mission_id": "MIS-001", "timestamp": "2026-06-01T14:00:32+00:00", "frame_id": "FRAME-001", "observation": "aircraft follows expected path", "confidence": 0.93}
+{"event_id": "VIS-002", "mission_id": "MIS-002", "timestamp": "2026-06-01T15:00:32+00:00", "frame_id": "FRAME-002", "observation": "aircraft follows expected path", "confidence": 0.93}
+{"event_id": "VIS-003", "mission_id": "MIS-003", "timestamp": "2026-06-01T16:00:32+00:00", "frame_id": "FRAME-003", "observation": "aircraft follows expected path", "confidence": 0.93}
+{"event_id": "VIS-004", "mission_id": "MIS-004", "timestamp": "2026-06-01T17:00:32+00:00", "frame_id": "FRAME-004", "observation": "aircraft follows expected path", "confidence": 0.93}
+{"event_id": "VIS-005", "mission_id": "MIS-005", "timestamp": "2026-06-01T18:00:32+00:00", "frame_id": "FRAME-005", "observation": "aircraft position differs from reported GPS", "confidence": 0.93}

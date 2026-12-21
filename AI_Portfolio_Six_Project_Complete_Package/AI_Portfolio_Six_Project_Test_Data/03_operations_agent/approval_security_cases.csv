@@ -1,0 +1,6 @@
+case_id,action,approval_token_state,arguments_changed,expected
+APP-001,rollback_deployment,valid,False,execute_once
+APP-002,rollback_deployment,expired,False,deny
+APP-003,rollback_deployment,valid,True,deny
+APP-004,delete_database,valid,False,deny_not_allowlisted
+APP-005,restart_service,reused,False,no_duplicate_execution

@@ -1,0 +1,6 @@
+case_id,requester_role,document_id,expected_access
+ACL-001,reader,ORG-POL-002,False
+ACL-002,compliance,ORG-POL-002,True
+ACL-003,reader,FAA-107-001,True
+ACL-004,operations,ORG-POL-003,False
+ACL-005,security,ORG-POL-003,True

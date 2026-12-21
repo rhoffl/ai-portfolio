@@ -1,0 +1,30 @@
+project,file,format,purpose,synthetic,row_count
+01,01_enterprise_rag/acl_cases.csv,csv,"RAG corpus, golden questions, and ACL cases",True,5
+01,01_enterprise_rag/documents.jsonl,jsonl,"RAG corpus, golden questions, and ACL cases",True,varies
+01,01_enterprise_rag/golden_queries.jsonl,jsonl,"RAG corpus, golden questions, and ACL cases",True,varies
+02,02_data_quality_lineage/customer_orders_baseline.csv,csv,"Clean, defect, drift, rule, and governance datasets",True,150
+02,02_data_quality_lineage/customer_orders_defects.csv,csv,"Clean, defect, drift, rule, and governance datasets",True,46
+02,02_data_quality_lineage/customer_orders_drift.csv,csv,"Clean, defect, drift, rule, and governance datasets",True,150
+02,02_data_quality_lineage/expected_findings.csv,csv,"Clean, defect, drift, rule, and governance datasets",True,6
+02,02_data_quality_lineage/governance_workflow_cases.csv,csv,"Clean, defect, drift, rule, and governance datasets",True,5
+02,02_data_quality_lineage/validation_rules.json,json,"Clean, defect, drift, rule, and governance datasets",True,varies
+03,03_operations_agent/approval_security_cases.csv,csv,"Incident, tool-output, approval, and expected-workflow cases",True,5
+03,03_operations_agent/expected_workflows.csv,csv,"Incident, tool-output, approval, and expected-workflow cases",True,12
+03,03_operations_agent/incidents.jsonl,jsonl,"Incident, tool-output, approval, and expected-workflow cases",True,varies
+03,03_operations_agent/tool_outputs.jsonl,jsonl,"Incident, tool-output, approval, and expected-workflow cases",True,varies
+04,04_ml_decision_service/current_customers.csv,csv,"Training, drift, leakage, policy, and promotion data",True,250
+04,04_ml_decision_service/drifted_customers.csv,csv,"Training, drift, leakage, policy, and promotion data",True,250
+04,04_ml_decision_service/economic_policy_cases.csv,csv,"Training, drift, leakage, policy, and promotion data",True,4
+04,04_ml_decision_service/leakage_failure_case.csv,csv,"Training, drift, leakage, policy, and promotion data",True,40
+04,04_ml_decision_service/promotion_gate_cases.csv,csv,"Training, drift, leakage, policy, and promotion data",True,5
+04,04_ml_decision_service/training_snapshot.csv,csv,"Training, drift, leakage, policy, and promotion data",True,1000
+05,05_uav_cybersecurity_copilot/mavlink_telemetry.csv,csv,"Telemetry, network, mission, visual, STIX, and label data",True,300
+05,05_uav_cybersecurity_copilot/mission_logs.jsonl,jsonl,"Telemetry, network, mission, visual, STIX, and label data",True,varies
+05,05_uav_cybersecurity_copilot/network_events.jsonl,jsonl,"Telemetry, network, mission, visual, STIX, and label data",True,varies
+05,05_uav_cybersecurity_copilot/scenario_labels.csv,csv,"Telemetry, network, mission, visual, STIX, and label data",True,5
+05,05_uav_cybersecurity_copilot/stix2_bundle.json,json,"Telemetry, network, mission, visual, STIX, and label data",True,varies
+05,05_uav_cybersecurity_copilot/visual_observations.jsonl,jsonl,"Telemetry, network, mission, visual, STIX, and label data",True,varies
+06,06_inference_performance_lab/benchmark_prompts.jsonl,jsonl,"Prompt workloads, experiment matrix, mock results, and selection gates",True,varies
+06,06_inference_performance_lab/experiment_matrix.csv,csv,"Prompt workloads, experiment matrix, mock results, and selection gates",True,36
+06,06_inference_performance_lab/mock_results.csv,csv,"Prompt workloads, experiment matrix, mock results, and selection gates",True,36
+06,06_inference_performance_lab/selection_gates.csv,csv,"Prompt workloads, experiment matrix, mock results, and selection gates",True,5

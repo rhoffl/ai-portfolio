@@ -1,0 +1,5 @@
+{"event_id": "NET-001", "mission_id": "MIS-001", "timestamp": "2026-06-01T14:00:30+00:00", "sensor": "suricata", "signature": "Routine telemetry", "severity": 1, "src_ip": "192.0.2.10"}
+{"event_id": "NET-002", "mission_id": "MIS-002", "timestamp": "2026-06-01T15:00:30+00:00", "sensor": "suricata", "signature": "Routine telemetry", "severity": 3, "src_ip": "192.0.2.10"}
+{"event_id": "NET-003", "mission_id": "MIS-003", "timestamp": "2026-06-01T16:00:30+00:00", "sensor": "suricata", "signature": "MAVLink command from unapproved source", "severity": 3, "src_ip": "198.51.100.44"}
+{"event_id": "NET-004", "mission_id": "MIS-004", "timestamp": "2026-06-01T17:00:30+00:00", "sensor": "suricata", "signature": "High packet loss", "severity": 3, "src_ip": "192.0.2.10"}
+{"event_id": "NET-005", "mission_id": "MIS-005", "timestamp": "2026-06-01T18:00:30+00:00", "sensor": "suricata", "signature": "Routine telemetry", "severity": 3, "src_ip": "192.0.2.10"}

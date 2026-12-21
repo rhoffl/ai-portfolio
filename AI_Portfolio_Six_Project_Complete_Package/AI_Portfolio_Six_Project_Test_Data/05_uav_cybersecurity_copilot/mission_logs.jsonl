@@ -1,0 +1,10 @@
+{"mission_id": "MIS-001", "timestamp": "2026-06-01T14:00:00+00:00", "event": "mission_start", "operator": "sim-operator", "approved_plan_hash": "plan-0001"}
+{"mission_id": "MIS-001", "timestamp": "2026-06-01T14:00:59+00:00", "event": "mission_end", "operator": "sim-operator", "approved_plan_hash": "plan-0001"}
+{"mission_id": "MIS-002", "timestamp": "2026-06-01T15:00:00+00:00", "event": "mission_start", "operator": "sim-operator", "approved_plan_hash": "plan-0002"}
+{"mission_id": "MIS-002", "timestamp": "2026-06-01T15:00:59+00:00", "event": "mission_end", "operator": "sim-operator", "approved_plan_hash": "plan-0002"}
+{"mission_id": "MIS-003", "timestamp": "2026-06-01T16:00:00+00:00", "event": "mission_start", "operator": "sim-operator", "approved_plan_hash": "plan-0003"}
+{"mission_id": "MIS-003", "timestamp": "2026-06-01T16:00:59+00:00", "event": "mission_end", "operator": "sim-operator", "approved_plan_hash": "plan-0003"}
+{"mission_id": "MIS-004", "timestamp": "2026-06-01T17:00:00+00:00", "event": "mission_start", "operator": "sim-operator", "approved_plan_hash": "plan-0004"}
+{"mission_id": "MIS-004", "timestamp": "2026-06-01T17:00:59+00:00", "event": "mission_end", "operator": "sim-operator", "approved_plan_hash": "plan-0004"}
+{"mission_id": "MIS-005", "timestamp": "2026-06-01T18:00:00+00:00", "event": "mission_start", "operator": "sim-operator", "approved_plan_hash": "plan-0005"}
+{"mission_id": "MIS-005", "timestamp": "2026-06-01T18:00:59+00:00", "event": "mission_end", "operator": "sim-operator", "approved_plan_hash": "plan-0005"}

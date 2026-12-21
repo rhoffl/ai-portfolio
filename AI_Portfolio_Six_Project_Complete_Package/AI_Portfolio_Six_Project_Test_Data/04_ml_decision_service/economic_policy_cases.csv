@@ -1,0 +1,5 @@
+case_id,weekly_capacity,minimum_precision,retained_margin,save_probability,intervention_cost,expected
+ML-P01,1500,0.25,300,0.25,12,feasible_threshold
+ML-P02,0,0.25,300,0.25,12,no_contacts
+ML-P03,100,0.95,300,0.25,12,possibly_no_feasible_threshold
+ML-P04,1500,0.25,100,0.05,50,negative_value_guard
